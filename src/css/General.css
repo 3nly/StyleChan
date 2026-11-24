@@ -428,10 +428,6 @@ body.is_thread div.navLinks:not(.navLinksBot) {
   width: 9%;
   transition: color .25s, border-color .25s, width .25s;
 }
-#search-box:focus,
-#index-search:focus {
-  width: 12%;
-}
 /* Thumb Opacity */
 :root.thumb-opacity .fileThumb img:not(.full-image) {
   opacity: .5;
