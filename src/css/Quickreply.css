@@ -4,6 +4,9 @@
   box-shadow: none !important;
   border-radius: 0 !important;
 }
+#quickReply {
+  z-index: 3;
+}
 #qr > form {
   overflow-y: hidden !important;
   max-height: none !important;
@@ -76,7 +79,7 @@ input#file-upload-button {
   width: 15px !important;
 }
 #quickReply textarea {
-  min-height: 25px !important;
+  min-height: 120px !important;
   min-width: 296px;
 }
 :root.fourchan-x:not(.fourchan-xt).ua-blink #qr textarea.field,
@@ -199,6 +202,9 @@ input#file-upload-button {
   bottom: 0 !important;
   transform: translateX(100%);
   max-width: 300px !important;
+}
+:root.vertical-qr #quickReply textarea {
+  resize: vertical;
 }
 :root.vertical-qr #quickReply:hover,
 :root.vertical-qr #quickReply.focus {
