@@ -2452,7 +2452,8 @@
                         optionsHTML = [
                             "<ul id=options-tabs>",
                             "<li class='tab-item'><label class='tab-label selected' for=main-select>Main</label></li>",
-                            "<li class='tab-item'><label class='tab-label' for=misc-select>Misc</label></li>",
+                            "<li class='tab-item'><label class='tab-label' for=misc-select>Display</label></li>",
+                            "<li class='tab-item'><label class='tab-label' for=script-select>4chan</label></li>",
                             "<li class='tab-item'><label class='tab-label' for=themes-select>Themes</label></li>",
                             "</ul><div id=options-container><input type=radio class=tab-select name=tab-select id=main-select hidden checked><div id='main-section' class='options-section'>",
                             "<p class='buttons-container'>",
@@ -2467,11 +2468,11 @@
                         if (/^(Selected|Hidden)+\s(Themes?)+$/.test(key))
                             continue;
 
-                        if (key === "Themes" || key === "Misc") section = "";
+                        if (key === "Themes" || key === "Misc" || key === "Script") section = "";
                         if (defaultConfig[key][0] === "header") {
                             section = key === ":: 4chan X" ? "4chanx" : key === ":: 4chan" || key === ":: General" || key === ":: Posting" ? "native" : "";
                             if ((section === "4chanx" && !is4chanX) || (section === "native" && is4chanX)) continue;
-                            optionsHTML.push("<label class='option header" + (key === ":: 4chan" || key === ":: 4chan X" ? " has-subsections" : "") + "'><span class='option-title'>" + key + "</span></label>");
+                            optionsHTML.push("<label class='option header'><span class='option-title'>" + key + "</span></label>");
                             if (key === ":: 4chan") {
                                 optionsHTML.push("<p class='option-actions'><a class='options-button' name=save4chanSettings>Save 4chan settings</a><span class=link-delim> | </span><a class='options-button' name=restore4chanSettings>Restore</a></p>");
                             }
@@ -2582,6 +2583,9 @@
                                 "<input type=text name='Backlink Font Size' value=" + $SS.conf["Backlink Font Size"] + "px></label>");
                         } else if (key === "Misc") {
                             optionsHTML.push("</div><input type=radio class=tab-select name=tab-select id=misc-select hidden><div id='misc-section' class='options-section'>" +
+                                "<p class='buttons-container'><span class='btn-right'><a class='options-button' name=save>Save</a><a class='options-button' name=cancel>Cancel</a></span></p>");
+                        } else if (key === "Script") {
+                            optionsHTML.push("</div><input type=radio class=tab-select name=tab-select id=script-select hidden><div id='script-section' class='options-section'>" +
                                 "<p class='buttons-container'><span class='btn-right'><a class='options-button' name=save>Save</a><a class='options-button' name=cancel>Cancel</a></span></p>");
                         } else if (key === "Themes") {
                             optionsHTML.push("</div><input type=radio class=tab-select name=tab-select class=tab-select  id=themes-select hidden><div id='themes-section' class='options-section'>");
@@ -2878,8 +2882,8 @@
                         name = $this.attr("name"),
                         val = $this.val();
 
-                    if (/^(Font Size|Custom (Right|Left) Margin|Custom Decoration Width|UI Font Size|Backlink Font Size|Dark Theme|Light Theme|Opacity)$/.test(name)){
-                        val = parseInt(val);
+                    if (/^(Font Size|Custom (Right|Left) Margin|Custom Decoration Width|UI Font Size|Backlink Font Size|Dark Theme|Light Theme|Opacity)$/.test(name)) {
+                        val = parseInt(val, 10);
                     }
 
                     $SS.Config.set(name, val);
