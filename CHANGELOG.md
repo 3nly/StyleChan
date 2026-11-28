@@ -1,3 +1,22 @@
+## v1.10.0
+*2026-11-28*
+
+- Added a new tab to move the 4chan/4chanX options into
+- Renamed Misc tab -> Display tab
+
+**Mascots:**
+- New toggle options: 
+  - Set mascot layer
+  - Show mascot in catalog
+
+**4chanX:**
+- Fix an issue with the catalog search bar expanding on focus and making it hard to clear the search value
+
+**4chan:**
+- Adjust z-indexes of quote-previews and quick-reply
+- Vertical tabbed QR will now only expand vertically to avoid losing the resize button off-screen
+- Increase minimum textarea size of QR
+
 ### v1.9.3
 *2026-10-07*
 
