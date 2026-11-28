@@ -250,8 +250,9 @@
         "Use StyleChan Icons": [true, "Replace 4chan icons with themed SVG icons. Disable to use vanilla 4chan icons.", null, true],
         "Style Scrollbars": [false, "Customize the look of scrollbars to match the theme.", null, true],
         "Thin Scrollbars": [false, "Use thinner scrollbars.", "Style Scrollbars", true, true],
-        "Enable Mascots": [false, "Display mascot images on the page and adjust their opacity.", null, true],
-        "Mascots": ["[]", "Mascot data (URLs and opacity).", "Enable Mascots", true, true],
+        "Enable Mascots": [false, "Display mascot images on the page with per-mascot options.", null, true],
+        "Mascots": ["[]", "Mascot data (URLs, opacity, and display options).", "Enable Mascots", true, true],
+        "Script": [],
         ":: 4chan X": ["header", ""],
         "Show QR Reply Button": [false, "Toggle visibility of the QR reply and new thread buttons."],
         "Show Original Form": [false, "Show the original 4chan posting form."],
@@ -2155,15 +2156,22 @@
                 if (!$SS.conf["Enable Mascots"]) return;
                 var mascots = [];
                 try { mascots = JSON.parse($SS.conf["Mascots"] || "[]"); } catch (e) {}
-                var available = mascots.filter(function (m) { return m.enabled !== false && m.url; });
+                var inCatalog = $SS.location.catalog ||
+                    document.documentElement.classList.contains("catalog-mode");
+                var available = mascots.filter(function (m) {
+                    return m.enabled !== false && m.url &&
+                        !(inCatalog && m.hideInCatalog === true);
+                });
                 if (!available.length) return;
                 var m = available.length > 1 ? available[Math.floor(Math.random() * available.length)] : available[0];
                 var container = document.createElement("div");
                 container.id = "stylechan-mascots";
                 container.className = document.documentElement.classList.contains("left-sidebar") ? "mascots-left" : "mascots-right";
+                container.style.zIndex = m.layer === 1 ? 1 : -1;
                 var img = document.createElement("img");
                 img.src = m.url;
-                img.style.opacity = (m.opacity || 100) / 100;
+                var opacity = parseInt(m.opacity, 10);
+                img.style.opacity = (isNaN(opacity) ? 100 : opacity) / 100;
                 if (m.flip) img.style.transform = "scaleX(-1)";
                 container.appendChild(img);
                 document.body.appendChild(container);
@@ -2412,6 +2420,28 @@
                 }
             },
             show: function () {
+                function mascotRowHTML(m) {
+                    m = m || {};
+                    var url = (m.url || "").replace(/"/g, "&quot;"),
+                        opacity = parseInt(m.opacity, 10),
+                        flip = m.flip === true,
+                        hideInCatalog = m.hideInCatalog === true,
+                        layerOn = m.layer === 1,
+                        layerTitle = layerOn ? "Layer: 1 (above page content)" : "Layer: -1 (behind page content)";
+
+                    if (isNaN(opacity)) opacity = 100;
+                    if (opacity < 0) opacity = 0;
+                    if (opacity > 100) opacity = 100;
+
+                    return "<input type=checkbox class='mascot-enabled' title='Enable this mascot'" + (m.enabled !== false ? " checked" : "") + ">" +
+                        "<input type=text class='mascot-url' value=\"" + url + "\" placeholder='URL or base64 image'>" +
+                        "<input type=range class='mascot-opacity' title='Opacity' min=0 max=100 value='" + opacity + "'>" +
+                        "<span class='mascot-opacity-val'>" + opacity + "%</span>" +
+                        "<button type=button class='mascot-toggle mascot-flip" + (flip ? " active" : "") + "' title='Flip mascot horizontally' aria-label='Flip mascot' aria-pressed='" + flip + "'>F</button>" +
+                        "<button type=button class='mascot-toggle mascot-catalog" + (hideInCatalog ? " active" : "") + "' title='Hide this mascot in the catalog' aria-label='Hide in catalog' aria-pressed='" + hideInCatalog + "'>C</button>" +
+                        "<button type=button class='mascot-toggle mascot-layer" + (layerOn ? " active" : "") + "' title='" + layerTitle + "' aria-label='Toggle mascot layer' aria-pressed='" + layerOn + "'>L</button>" +
+                        "<button class='mascot-remove' type=button title='Remove'>&times;</button>";
+                }
                 if ($("#overlay").exists())
                     $SS.options.close();
                 else {
@@ -2491,9 +2521,8 @@
                             var mascots = [];
                             try { mascots = JSON.parse($SS.conf["Mascots"] || "[]"); } catch (e) {}
                             var rows = "<div class='option suboption mascot-container " + id + "'" + (!pVal ? "hidden" : "") + ">";
-                            mascots.forEach(function (m, i) {
-                                var url = (m.url || "").replace(/"/g, "&quot;");
-                                rows += "<div class='mascot-row'><input type=checkbox class='mascot-enabled' title='Enable this mascot'" + (m.enabled !== false ? " checked" : "") + "><input type=text class='mascot-url' value=\"" + url + "\" placeholder='URL or base64 image'><input type=range class='mascot-opacity' title='Opacity' min=0 max=100 value='" + (m.opacity || 100) + "'><span class='mascot-opacity-val'>" + (m.opacity || 100) + "%</span><input type=checkbox class='mascot-flip' title='Flip horizontally'" + (m.flip ? " checked" : "") + "><button class='mascot-remove' type=button title='Remove'>&times;</button></div>";
+                            mascots.forEach(function (m) {
+                                rows += "<div class='mascot-row'>" + mascotRowHTML(m) + "</div>";
                             });
                             rows += "<a class='options-button mascot-add'>+ Add Mascot</a>";
                             rows += "</div>";
@@ -2680,8 +2709,16 @@
                                 var container = add.closest(".mascot-container");
                                 var row = document.createElement("div");
                                 row.className = "mascot-row";
-                                row.innerHTML = "<input type=checkbox class='mascot-enabled' title='Enable this mascot' checked><input type=text class='mascot-url' value='' placeholder='URL or base64 image'><input type=range class='mascot-opacity' title='Opacity' min=0 max=100 value=100><span class='mascot-opacity-val'>100%</span><input type=checkbox class='mascot-flip' title='Flip horizontally'><button class='mascot-remove' type=button title='Remove'>&times;</button>";
+                                row.innerHTML = mascotRowHTML();
                                 container.insertBefore(row, add);
+                                return;
+                            }
+                            var toggle = e.target.closest(".mascot-toggle");
+                            if (toggle) {
+                                var active = toggle.classList.toggle("active");
+                                toggle.setAttribute("aria-pressed", active ? "true" : "false");
+                                if (toggle.classList.contains("mascot-layer"))
+                                    toggle.title = active ? "Layer: 1 (above page content)" : "Layer: -1 (behind page content)";
                                 return;
                             }
                             var rem = e.target.closest(".mascot-remove");
@@ -2854,13 +2891,17 @@
                     var input = row.querySelector(".mascot-url"),
                         range = row.querySelector(".mascot-opacity"),
                         enabled = row.querySelector(".mascot-enabled"),
-                        flip = row.querySelector(".mascot-flip");
+                        flip = row.querySelector(".mascot-flip"),
+                        catalog = row.querySelector(".mascot-catalog"),
+                        layer = row.querySelector(".mascot-layer");
                     if (input && input.value.trim()) {
                         mascots.push({
                             url: input.value.trim(),
-                            opacity: parseInt(range ? range.value : 100),
+                            opacity: parseInt(range ? range.value : 100, 10),
                             enabled: enabled ? enabled.checked : true,
-                            flip: flip ? flip.checked : false
+                            flip: flip ? flip.classList.contains("active") : false,
+                            hideInCatalog: catalog ? catalog.classList.contains("active") : false,
+                            layer: layer && layer.classList.contains("active") ? 1 : -1
                         });
                     }
                 });
