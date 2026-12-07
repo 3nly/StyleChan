@@ -1,3 +1,11 @@
+### v1.10.1
+*2026-12-07*
+
+- Revert tab shenanigans
+- Added a new input field to the mascot list to name individual mascots
+  - Existing mascots without a name default to ""
+  - Name is stored but otherwise does nothing
+
 ## v1.10.0
 *2026-11-28*
 
