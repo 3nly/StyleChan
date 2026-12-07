@@ -33,21 +33,18 @@
   overflow-x:hidden;
 }
 #main-section .option,
-#misc-section .option,
-#script-section .option {
+#misc-section .option {
   display: block;
   border-top:1px solid rgba(0,0,0,.1);
   height: 1.7em;
   padding: 0 0.45em;
 }
 #main-section .option[hidden],
-#misc-section .option[hidden],
-#script-section .option[hidden] {
+#misc-section .option[hidden] {
   display:none !important;
 }
 #main-section>.option:nth-of-type(even),
-#misc-section>.option:nth-of-type(even),
-#script-section>.option:nth-of-type(even) {
+#misc-section>.option:nth-of-type(even) {
   background: var(--sc-mainColor-shiftM5) !important;
 }
 #main-section .buttons-container+.option {
@@ -57,23 +54,19 @@
   line-height: 1.7em;
 }
 #main-section .option:first-child,
-#misc-section .option:first-child,
-#script-section .option:first-child {
+#misc-section .option:first-child {
   border-top:0!important;
 }
 #main-section .option:last-child,
-#misc-section .option:last-child,
-#script-section .option:last-child {
+#misc-section .option:last-child {
   border-bottom:0!important;
 }
 #main-section input, #main-section select,
-#misc-section input, #misc-section select,
-#script-section input, #script-section select {
+#misc-section input, #misc-section select {
   float: right !important;
 }
 #main-section input[type=checkbox],
-#misc-section input[type=checkbox],
-#script-section input[type=checkbox] {
+#misc-section input[type=checkbox] {
   float: left !important;
   margin-right: 5px !important;
 }

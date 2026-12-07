@@ -252,7 +252,6 @@
         "Thin Scrollbars": [false, "Use thinner scrollbars.", "Style Scrollbars", true, true],
         "Enable Mascots": [false, "Display mascot images on the page with per-mascot options.", null, true],
         "Mascots": ["[]", "Mascot data (URLs, opacity, and display options).", "Enable Mascots", true, true],
-        "Script": [],
         ":: 4chan X": ["header", ""],
         "Show QR Reply Button": [false, "Toggle visibility of the QR reply and new thread buttons."],
         "Show Original Form": [false, "Show the original 4chan posting form."],
@@ -2452,8 +2451,7 @@
                         optionsHTML = [
                             "<ul id=options-tabs>",
                             "<li class='tab-item'><label class='tab-label selected' for=main-select>Main</label></li>",
-                            "<li class='tab-item'><label class='tab-label' for=misc-select>Display</label></li>",
-                            "<li class='tab-item'><label class='tab-label' for=script-select>4chan</label></li>",
+                            "<li class='tab-item'><label class='tab-label' for=misc-select>Misc</label></li>",
                             "<li class='tab-item'><label class='tab-label' for=themes-select>Themes</label></li>",
                             "</ul><div id=options-container><input type=radio class=tab-select name=tab-select id=main-select hidden checked><div id='main-section' class='options-section'>",
                             "<p class='buttons-container'>",
@@ -2468,7 +2466,7 @@
                         if (/^(Selected|Hidden)+\s(Themes?)+$/.test(key))
                             continue;
 
-                        if (key === "Themes" || key === "Misc" || key === "Script") section = "";
+                        if (key === "Themes" || key === "Misc") section = "";
                         if (defaultConfig[key][0] === "header") {
                             section = key === ":: 4chan X" ? "4chanx" : key === ":: 4chan" || key === ":: General" || key === ":: Posting" ? "native" : "";
                             if ((section === "4chanx" && !is4chanX) || (section === "native" && is4chanX)) continue;
@@ -2583,9 +2581,6 @@
                                 "<input type=text name='Backlink Font Size' value=" + $SS.conf["Backlink Font Size"] + "px></label>");
                         } else if (key === "Misc") {
                             optionsHTML.push("</div><input type=radio class=tab-select name=tab-select id=misc-select hidden><div id='misc-section' class='options-section'>" +
-                                "<p class='buttons-container'><span class='btn-right'><a class='options-button' name=save>Save</a><a class='options-button' name=cancel>Cancel</a></span></p>");
-                        } else if (key === "Script") {
-                            optionsHTML.push("</div><input type=radio class=tab-select name=tab-select id=script-select hidden><div id='script-section' class='options-section'>" +
                                 "<p class='buttons-container'><span class='btn-right'><a class='options-button' name=save>Save</a><a class='options-button' name=cancel>Cancel</a></span></p>");
                         } else if (key === "Themes") {
                             optionsHTML.push("</div><input type=radio class=tab-select name=tab-select class=tab-select  id=themes-select hidden><div id='themes-section' class='options-section'>");
