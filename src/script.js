@@ -251,7 +251,7 @@
         "Style Scrollbars": [false, "Customize the look of scrollbars to match the theme.", null, true],
         "Thin Scrollbars": [false, "Use thinner scrollbars.", "Style Scrollbars", true, true],
         "Enable Mascots": [false, "Display mascot images on the page with per-mascot options.", null, true],
-        "Mascots": ["[]", "Mascot data (URLs, opacity, and display options).", "Enable Mascots", true, true],
+        "Mascots": ["[]", "Mascot data (names, URLs, opacity, and display options).", "Enable Mascots", true, true],
         ":: 4chan X": ["header", ""],
         "Show QR Reply Button": [false, "Toggle visibility of the QR reply and new thread buttons."],
         "Show Original Form": [false, "Show the original 4chan posting form."],
@@ -2421,7 +2421,8 @@
             show: function () {
                 function mascotRowHTML(m) {
                     m = m || {};
-                    var url = (m.url || "").replace(/"/g, "&quot;"),
+                    var name = (m.name || "").replace(/"/g, "&quot;"),
+                        url = (m.url || "").replace(/"/g, "&quot;"),
                         opacity = parseInt(m.opacity, 10),
                         flip = m.flip === true,
                         hideInCatalog = m.hideInCatalog === true,
@@ -2433,6 +2434,7 @@
                     if (opacity > 100) opacity = 100;
 
                     return "<input type=checkbox class='mascot-enabled' title='Enable this mascot'" + (m.enabled !== false ? " checked" : "") + ">" +
+                        "<input type=text class='mascot-name' value=\"" + name + "\" placeholder='Name' title='Mascot name'>" +
                         "<input type=text class='mascot-url' value=\"" + url + "\" placeholder='URL or base64 image'>" +
                         "<input type=range class='mascot-opacity' title='Opacity' min=0 max=100 value='" + opacity + "'>" +
                         "<span class='mascot-opacity-val'>" + opacity + "%</span>" +
@@ -2887,7 +2889,8 @@
                 // Save Mascots
                 var mascots = [];
                 document.querySelectorAll("#oneechan-options .mascot-row").forEach(function (row) {
-                    var input = row.querySelector(".mascot-url"),
+                    var name = row.querySelector(".mascot-name"),
+                        input = row.querySelector(".mascot-url"),
                         range = row.querySelector(".mascot-opacity"),
                         enabled = row.querySelector(".mascot-enabled"),
                         flip = row.querySelector(".mascot-flip"),
@@ -2895,6 +2898,7 @@
                         layer = row.querySelector(".mascot-layer");
                     if (input && input.value.trim()) {
                         mascots.push({
+                            name: name ? name.value.trim() : "",
                             url: input.value.trim(),
                             opacity: parseInt(range ? range.value : 100, 10),
                             enabled: enabled ? enabled.checked : true,

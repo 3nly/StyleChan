@@ -491,6 +491,7 @@ span.option>select,
 #misc-section .option.mascot-container::before {
   display: none !important;
 }
+.mascot-container .mascot-name,
 .mascot-container .mascot-url,
 .mascot-container .mascot-opacity {
   font-family: inherit !important;
@@ -504,6 +505,12 @@ span.option>select,
 }
 .mascot-row:last-of-type {
   margin-bottom: 0;
+}
+.mascot-name {
+  flex: 0 0 55px;
+  width: 55px !important;
+  height: 20px !important;
+  float: none !important;
 }
 .mascot-url {
   flex: 1 1 90px;
@@ -605,6 +612,7 @@ input[type=range].mascot-opacity::-moz-range-thumb {
   margin: 0;
   color: var(--sc-quoteColor);
 }
+:root.rounded-corners .mascot-name,
 :root.rounded-corners .mascot-url,
 :root.rounded-corners .mascot-opacity-val {
   border-radius: 3px !important;
