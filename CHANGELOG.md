@@ -1,3 +1,11 @@
+### v1.10.2
+*2026-12-20*
+
+- The floating embed window is now resizable (Youtube, Twitch, etc.)
+- Made it easier to add base64 mascots:
+  - Image type detected automatically (PNG, JPEG, GIF, WebP, and SVG)
+  - Raw base64 automatically converted into data URI
+
 ### v1.10.1
 *2026-12-07*
 
