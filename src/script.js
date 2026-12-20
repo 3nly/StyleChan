@@ -2168,7 +2168,7 @@
                 container.className = document.documentElement.classList.contains("left-sidebar") ? "mascots-left" : "mascots-right";
                 container.style.zIndex = m.layer === 1 ? 1 : -1;
                 var img = document.createElement("img");
-                img.src = m.url;
+                img.src = $SS.normalizeImageUrl(m.url);
                 var opacity = parseInt(m.opacity, 10);
                 img.style.opacity = (isNaN(opacity) ? 100 : opacity) / 100;
                 if (m.flip) img.style.transform = "scaleX(-1)";
@@ -4584,21 +4584,40 @@
             return b64.replace(/^(data:image\/(?:gif|jpe?g|png);base64,)(\r\n|\r|\n)?/gmi, "");
         },
         typeofBase64: function (b64) {
-            switch (b64.substr(0, 8)) {
-                case "PD94bWwg":
-                    return "svg+xml";
-                case "R0lGODlh":
-                    return "gif";
-                case "/9j/4AAQ":
-                case "/9j/4QAY":
-                    return "jpeg";
-                case "iVBORw0K":
-                default:
-                    return "png";
-            }
+            if (b64.indexOf("PD94bWwg") === 0 || b64.indexOf("PHN2Zy") === 0)
+                return "svg+xml";
+            if (b64.indexOf("R0lGOD") === 0)
+                return "gif";
+            if (b64.indexOf("/9j/") === 0)
+                return "jpeg";
+            if (b64.indexOf("UklGR") === 0)
+                return "webp";
+            return "png";
         },
         validBase64: function (b64) {
             return /^(?:data:image\/(?:gif|jpe?g|png);base64,)?(?:[A-Za-z0-9+\/]{4})*(?:[A-Za-z0-9+\/]{2}==|[A-Za-z0-9+\/]{3}=|[A-Za-z0-9+\/]{4})$/i.test(b64);
+        },
+        normalizeImageUrl: function (url) {
+            var value = String(url == null ? "" : url).trim(),
+                compact, signature, comma;
+
+            if (!value) return "";
+
+            if (/^data:image\/[^,]*;base64,/i.test(value)) {
+                comma = value.indexOf(",");
+                return value.slice(0, comma + 1) + value.slice(comma + 1).replace(/\s+/g, "");
+            }
+            if (/^data:image\//i.test(value))
+                return value;
+
+            compact = value.replace(/\s+/g, "");
+            signature = compact.substr(0, 12);
+            if (compact.length > 24 && $SS.validBase64(compact) &&
+                /^(?:iVBORw0K|R0lGOD|\/9j\/|UklGR|PHN2Zy|PD94bWwg)/.test(signature)) {
+                return "data:image/" + $SS.typeofBase64(compact) + ";base64," + compact;
+            }
+
+            return value;
         },
         validImageURL: function (img) {
             return /^https?:\/\/.+$/i.test(img);
