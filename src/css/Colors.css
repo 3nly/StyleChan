@@ -128,7 +128,7 @@ s:hover .quote,
   text-shadow: none !important;
 }
 /* Backlinks */
-:root .backlink, 
+:root .backlink,
 :root .backlink.deadlink,
 :root .hashlink,
 a.postMenuBtn {
@@ -243,9 +243,13 @@ textarea,
 select,
 .captcha-root > div,
 #t-root,
-#t-load,
-#t-next {
+#t-load {
   background: var(--sc-inputColor) !important;
+  transition: background .2s, color .2s, border-color .2s !important;
+}
+:root.single-captcha #t-next {
+  background: var(--sc-inputColor) !important;
+  border: 1px solid var(--sc-inputbColor) !important;
   transition: background .2s, color .2s, border-color .2s !important;
 }
 input[type=checkbox] {
@@ -258,8 +262,10 @@ input[type=checkbox]:hover,
 #qr-filename-container:hover,
 textarea:hover,
 select:hover,
-#t-load:hover,
-#t-next:hover {
+#t-load:hover {
+  background: rgb(var(--sc-inputColor-hover)) !important;
+}
+:root.single-captcha #t-next:hover {
   background: rgb(var(--sc-inputColor-hover)) !important;
 }
 hr {
@@ -307,7 +313,6 @@ hr {
 :root.rounded-corners .panel,
 :root.rounded-corners select,
 :root.rounded-corners #t-load,
-:root.rounded-corners #t-next,
 :root.rounded-corners .inline,
 :root.rounded-corners textarea,
 :root.rounded-corners #updater,
@@ -341,6 +346,9 @@ hr {
 :root.rounded-corners.werkTyme:not(.catalog-hover-expand) .catalog-thread,
 :root.rounded-corners.catalog-hover-expand .catalog-container:hover > .post,
 :root.rounded-corners.catalog-hover-expand .catalog-container:hover .catalog-reply  {
+  border-radius: 3px !important;
+}
+:root.rounded-corners.single-captcha #t-next {
   border-radius: 3px !important;
 }
 :root.post-info.rounded-corners .reply>.postInfo,
@@ -386,7 +394,6 @@ select,
 table.postForm tr td,
 #t-root,
 #t-load,
-#t-next,
 .dd-menu ul,
 :root.werkTyme .catalog-thread:not(:hover),
 :root.werkTyme:not(.catalog-hover-expand) .catalog-thread,
@@ -414,9 +421,11 @@ textarea:focus,
 #qr-filename-container:focus,
 #qr-filename-container.focus,
 select:focus,
-#t-load:focus,
-#t-next:focus {
+#t-load:focus {
   border: 1px solid var(--sc-linkColor) !important;
+}
+:root.single-captcha #t-next:focus {
+  border-color: var(--sc-linkColor) !important;
 }
 #search-box:hover,
 #index-search:hover,
@@ -518,12 +527,12 @@ select:focus,
   div.post div.postInfoM span.dateTime {
     color: var(--sc-textColor) !important;
   }
-  div.post div.postInfoM span.postNum a, 
+  div.post div.postInfoM span.postNum a,
   div.postInfo span.postNum a,
   a.quoteLink {
     color: var(--sc-linkColor) !important;
   }
-  div.post div.postInfoM span.postNum a:hover, 
+  div.post div.postInfoM span.postNum a:hover,
   div.postInfo span.postNum a:hover,
   a.quoteLink:hover {
     color: var(--sc-linkHColor) !important;
