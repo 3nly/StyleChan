@@ -617,13 +617,13 @@ input[type=range].mascot-opacity::-moz-range-thumb {
 :root.rounded-corners .mascot-opacity-val {
   border-radius: 3px !important;
 }
-:root.rounded-corners input[type=range],
-:root.rounded-corners input[type=range]::-webkit-slider-runnable-track,
-:root.rounded-corners input[type=range]::-moz-range-track {
+:root.rounded-corners #oneechan-options input[type=range],
+:root.rounded-corners #oneechan-options input[type=range]::-webkit-slider-runnable-track,
+:root.rounded-corners #oneechan-options input[type=range]::-moz-range-track {
   border-radius: 3px !important;
 }
-:root.rounded-corners input[type=range]::-webkit-slider-thumb,
-:root.rounded-corners input[type=range]::-moz-range-thumb {
+:root.rounded-corners #oneechan-options input[type=range]::-webkit-slider-thumb,
+:root.rounded-corners #oneechan-options input[type=range]::-moz-range-thumb {
   border-radius: 50% !important;
 }
 #oneechan-options input[type=range].mascot-opacity {
